@@ -1,0 +1,80 @@
+[System]
+Name='Navigational System'
+Type='mamdani'
+Version=2.0
+NumInputs=4
+NumOutputs=3
+NumRules=16
+AndMethod='min'
+OrMethod='max'
+ImpMethod='min'
+AggMethod='max'
+DefuzzMethod='centroid'
+
+[Input1]
+Name='left_sensor'
+Range=[0 80]
+NumMFs=2
+MF1='Close':'trimf',[-33.33 0 15]
+MF2='Far':'trimf',[5 80 113.3]
+
+[Input2]
+Name='middle_sensor'
+Range=[0 80]
+NumMFs=2
+MF1='Close':'trimf',[-33.33 0 15]
+MF2='Far':'trimf',[5 80 113.3]
+
+[Input3]
+Name='right_sensor'
+Range=[0 80]
+NumMFs=2
+MF1='Close':'trimf',[-33.33 0 15]
+MF2='Far':'trimf',[5 80 113.3]
+
+[Input4]
+Name='encoder'
+Range=[0 120]
+NumMFs=2
+MF1='LowSpeed':'trimf',[-50 0 60]
+MF2='HighSpeed':'trimf',[20 120 170]
+
+[Output1]
+Name='mdir_A'
+Range=[-1 1]
+NumMFs=2
+MF1='CCW':'trimf',[-1.833 -1 -0]
+MF2='CW':'trimf',[0 1 1.833]
+
+[Output2]
+Name='mdir_B'
+Range=[-1 1]
+NumMFs=2
+MF1='CCW':'trimf',[-1.833 -1 0]
+MF2='CW':'trimf',[0 1 1.833]
+
+[Output3]
+Name='mspeed'
+Range=[-30 30]
+NumMFs=3
+MF1='Decrease':'trimf',[-54.98 -30 -5.002]
+MF2='No_change':'trimf',[-10 0 10]
+MF3='Increase':'trimf',[5.002 30 55]
+
+[Rules]
+1 1 1 1, 1 1 2 (1) : 1
+1 1 2 1, 2 1 2 (1) : 1
+1 2 1 1, 2 2 3 (1) : 1
+1 2 2 1, 2 2 3 (1) : 1
+2 1 1 1, 1 2 2 (1) : 1
+2 1 2 1, 2 1 2 (1) : 1
+2 2 1 1, 2 2 3 (1) : 1
+2 2 2 1, 2 2 3 (1) : 1
+1 1 1 2, 1 1 1 (1) : 1
+1 1 2 2, 2 1 1 (1) : 1
+1 2 1 2, 2 2 2 (1) : 1
+1 2 2 2, 2 2 2 (1) : 1
+2 1 1 2, 1 2 1 (1) : 1
+2 1 2 2, 2 1 1 (1) : 1
+2 2 1 2, 2 2 2 (1) : 1
+2 2 2 2, 2 2 2 (1) : 1

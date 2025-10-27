@@ -1,0 +1,71 @@
+[System]
+Name='Fault Detection'
+Type='mamdani'
+Version=2.0
+NumInputs=3
+NumOutputs=4
+NumRules=8
+AndMethod='min'
+OrMethod='max'
+ImpMethod='min'
+AggMethod='max'
+DefuzzMethod='centroid'
+
+[Input1]
+Name='RadiationDetector'
+Range=[0.03 2]
+NumMFs=2
+MF1='Low':'trimf',[-0.7908 0.03 1.1]
+MF2='High':'trimf',[0.9 2 2.821]
+
+[Input2]
+Name='GasSensor'
+Range=[200 10000]
+NumMFs=2
+MF1='Low':'trimf',[-3883 200 3600]
+MF2='High':'trimf',[1800 10000 14080]
+
+[Input3]
+Name='TemSensor'
+Range=[0 600]
+NumMFs=2
+MF1='Low':'trimf',[-250 0 100]
+MF2='High':'trimf',[40 600 850]
+
+[Output1]
+Name='Buzzer'
+Range=[0 1]
+NumMFs=2
+MF1='Off':'trimf',[-0.4167 0 0.5]
+MF2='On':'trimf',[0.5 1 1.417]
+
+[Output2]
+Name='RadiationLED'
+Range=[0 1]
+NumMFs=2
+MF1='Off':'trimf',[-0.4167 0 0.5]
+MF2='On':'trimf',[0.5 1 1.417]
+
+[Output3]
+Name='GasLED'
+Range=[0 1]
+NumMFs=2
+MF1='Off':'trimf',[-0.4167 0 0.5]
+MF2='On':'trimf',[0.5 1 1.417]
+
+[Output4]
+Name='TemLED'
+Range=[0 1]
+NumMFs=2
+MF1='Off':'trimf',[-0.4167 0 0.5]
+MF2='On':'trimf',[0.5 1 1.417]
+
+[Rules]
+1 1 1, 1 1 1 1 (1) : 1
+2 2 2, 2 0 0 0 (1) : 2
+2 0 0, 0 2 0 0 (1) : 1
+0 2 0, 0 0 2 0 (1) : 1
+0 0 2, 0 0 0 2 (1) : 1
+1 0 0, 0 1 0 0 (1) : 1
+0 1 0, 0 0 1 0 (1) : 1
+0 0 1, 0 0 0 1 (1) : 1

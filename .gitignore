@@ -1,0 +1,24 @@
+# MATLAB/Simulink temporary files
+*.asv
+*.autosave
+*.bak
+*.mex*
+*.log
+*.orig
+*.pwd
+*.slx.part
+*.smdl
+*.slxc
+*.slx.orig
+*.rwd
+*.sim
+*.tmp
+
+# MATLAB/Simulink code generation files
+slprj/
+_sharedutils/
+sfprj/
+
+# MATLAB cache and preferences
+.matlab/
+MATLAB_Editor_State.xml
